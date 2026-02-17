@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота jQuery UI - Легкий інтерфейс</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #f9f9f9;
+            margin: 50px;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        #tabs {
+            width: 500px;
+            margin-top: 20px;
+        }
+
+        #menu {
+            width: 200px;
+            margin-bottom: 30px;
+        }
+
+        #slider {
+            width: 250px;
+            margin-top: 10px;
+        }
+
+        .customText {
+            font-size: 16px;
+            color: #34495e;
+        }
+
+        input {
+            padding: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Демонстрація елементів jQuery UI</h1>
+
+<h2>Меню</h2>
+<ul id="menu">
+    <li>Головна
+        <ul>
+            <li>Ільчишин Антон</li>
+    </ul>
+    </li>
+    <li>Послуги
+        <ul>
+            <li>Веб-розробка</li>
+            <li>Дизайн</li>
+        </ul>
+    </li>
+    <li>Контакти
+    <ul>
+            <li>+38000000</li>
+    </ul>
+    </li>
+</ul>
+
+<h2>Вкладки</h2>
+<div id="tabs">
+    <ul>
+        <li><a href="#tab1">Інформація</a></li>
+        <li><a href="#tab2">Календар</a></li>
+        <li><a href="#tab3">Налаштування</a></li>
+    </ul>
+
+    <div id="tab1">
+        <p class="customText" title="Це спливаюча підказка!">
+            Наведіть курсор на цей текст, щоб побачити Tooltip.
+        </p>
+    </div>
+
+    <div id="tab2">
+        <p>Оберіть дату:</p>
+        <input type="text" id="datepicker">
+    </div>
+
+    <div id="tab3">
+        <p>Виберіть значення за допомогою слайдера:</p>
+        <div id="slider"></div>
+        <p>Значення: <span id="value"></span></p>
+    </div>
+</div>
+
+<script>
+$(function() {
+    $("#tabs").tabs({
+        collapsible: true,
+        heightStyle: "content"
+    });
+
+    $("#menu").menu();
+
+    $(document).tooltip({
+        track: true
+    });
+
+    $("#datepicker").datepicker({
+        showAnim: "fadeIn",
+        dateFormat: "dd/mm/yy",
+        changeMonth: true
+    });
+
+    $("#slider").slider({
+        min: 0,
+        max: 100,
+        step: 5,
+        value: 50,
+        slide: function(event, ui) {
+            $("#value").text(ui.value);
+        }
+    });
+
+    $("#value").text($("#slider").slider("value"));
+});
+</script>
+
+</body>
+</html>
